@@ -20,6 +20,7 @@ import { SearchReplaceExtension } from './extensions/SearchReplace'
 import { Toolbar } from './components/toolbar/Toolbar'
 import { SourceView } from './components/source-view/SourceView'
 import { FieldSuggestionList } from './components/suggestion/FieldSuggestion'
+import { formatHtml } from './utils/formatHtml'
 import type { PhHtmlEditorProps, PhHtmlEditorRef, EditorMode, TemplateField } from './types'
 
 import './styles/editor.css'
@@ -128,7 +129,7 @@ export const PhHtmlEditor = React.forwardRef<PhHtmlEditorRef, PhHtmlEditorProps>
           isInternalChange.current = false
           onChange?.(sourceValue)
         } else if (newMode === 'source' && editor) {
-          setSourceValue(editor.getHTML())
+          setSourceValue(formatHtml(editor.getHTML()))
         }
         setMode(newMode)
       },

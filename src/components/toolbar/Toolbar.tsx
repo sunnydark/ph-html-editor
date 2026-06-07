@@ -9,6 +9,7 @@ import { LinkDialog } from './LinkDialog'
 import { ImageDialog } from './ImageDialog'
 import { TableGridPicker, TableContextMenu } from './TableMenu'
 import { FindReplaceBar } from './FindReplaceBar'
+import { FieldsDropdown } from './FieldsDropdown'
 import * as Icons from './icons'
 
 interface ToolbarProps {
@@ -233,13 +234,7 @@ export function Toolbar({
             {show('fields') && fields && fields.length > 0 && (
               <>
                 <ToolbarSeparator />
-                <ToolbarButton
-                  icon={<Icons.IconFields />}
-                  title="Insert Field (type {{ in editor)"
-                  onClick={() => {
-                    editor.chain().focus().insertContent('{{').run()
-                  }}
-                />
+                <FieldsDropdown editor={editor} fields={fields} />
               </>
             )}
           </>
