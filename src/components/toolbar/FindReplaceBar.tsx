@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react'
 import type { Editor } from '@tiptap/core'
+import { ChevronUp, ChevronDown, X } from 'lucide-react'
 
 interface FindReplaceBarProps {
   editor: Editor
@@ -47,14 +48,10 @@ export function FindReplaceBar({ editor, onClose }: FindReplaceBarProps) {
           {searchTerm ? `${matchCount > 0 ? matchIndex + 1 : 0}/${matchCount}` : ''}
         </span>
         <button type="button" className="ph-toolbar-btn" title="Previous" onClick={() => editor.commands.findPrev()}>
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2">
-            <polyline points="10,9 7,5 4,9" />
-          </svg>
+          <ChevronUp size={14} strokeWidth={2} />
         </button>
         <button type="button" className="ph-toolbar-btn" title="Next" onClick={() => editor.commands.findNext()}>
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2">
-            <polyline points="4,5 7,9 10,5" />
-          </svg>
+          <ChevronDown size={14} strokeWidth={2} />
         </button>
       </div>
       <div className="ph-find-replace-row">
@@ -87,10 +84,7 @@ export function FindReplaceBar({ editor, onClose }: FindReplaceBarProps) {
         </button>
       </div>
       <button type="button" className="ph-toolbar-btn ph-find-close" title="Close" onClick={handleClose}>
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2">
-          <line x1="3" y1="3" x2="11" y2="11" />
-          <line x1="11" y1="3" x2="3" y2="11" />
-        </svg>
+        <X size={14} strokeWidth={2} />
       </button>
     </div>
   )

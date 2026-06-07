@@ -60,6 +60,7 @@ function buildExtensions(fields: TemplateField[], placeholder?: string, fieldsRe
   if (fields.length > 0 && fieldsRef) {
     extensions.push(
       TemplateVariable.configure({
+        fields,
         suggestion: buildSuggestionConfig(fieldsRef, FieldSuggestionList),
       })
     )

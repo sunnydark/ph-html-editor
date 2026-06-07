@@ -12,6 +12,8 @@ import { FindReplaceBar } from './FindReplaceBar'
 import { FieldsDropdown } from './FieldsDropdown'
 import * as Icons from './icons'
 
+const ip = { size: 16, strokeWidth: 2 } as const
+
 interface ToolbarProps {
   editor: Editor | null
   mode: EditorMode
@@ -98,8 +100,8 @@ export function Toolbar({
       <div className="ph-toolbar-row">
         {show('history') && (
           <>
-            <ToolbarButton icon={<Icons.IconUndo />} title="Undo (Ctrl+Z)" onClick={() => editor.chain().focus().undo().run()} disabled={!editor.can().undo()} />
-            <ToolbarButton icon={<Icons.IconRedo />} title="Redo (Ctrl+Y)" onClick={() => editor.chain().focus().redo().run()} disabled={!editor.can().redo()} />
+            <ToolbarButton icon={<Icons.IconUndo {...ip} />} title="Undo (Ctrl+Z)" onClick={() => editor.chain().focus().undo().run()} disabled={!editor.can().undo()} />
+            <ToolbarButton icon={<Icons.IconRedo {...ip} />} title="Redo (Ctrl+Y)" onClick={() => editor.chain().focus().redo().run()} disabled={!editor.can().redo()} />
             <ToolbarSeparator />
           </>
         )}
@@ -107,12 +109,12 @@ export function Toolbar({
         {show('view') && (
           <>
             <ToolbarButton
-              icon={<Icons.IconSource />}
+              icon={<Icons.IconSource {...ip} />}
               title={mode === 'wysiwyg' ? 'Source View' : 'Visual Editor'}
               onClick={() => onModeSwitch(mode === 'wysiwyg' ? 'source' : 'wysiwyg')}
               active={mode === 'source'}
             />
-            <ToolbarButton icon={<Icons.IconFullscreen />} title="Fullscreen" onClick={onFullscreen} active={isFullscreen} />
+            <ToolbarButton icon={<Icons.IconFullscreen {...ip} />} title="Fullscreen" onClick={onFullscreen} active={isFullscreen} />
             <ToolbarSeparator />
           </>
         )}
@@ -154,13 +156,13 @@ export function Toolbar({
 
             {show('formatting') && (
               <>
-                <ToolbarButton icon={<Icons.IconBold />} title="Bold (Ctrl+B)" onClick={() => editor.chain().focus().toggleBold().run()} active={editor.isActive('bold')} />
-                <ToolbarButton icon={<Icons.IconItalic />} title="Italic (Ctrl+I)" onClick={() => editor.chain().focus().toggleItalic().run()} active={editor.isActive('italic')} />
-                <ToolbarButton icon={<Icons.IconUnderline />} title="Underline (Ctrl+U)" onClick={() => editor.chain().focus().toggleUnderline().run()} active={editor.isActive('underline')} />
-                <ToolbarButton icon={<Icons.IconStrikethrough />} title="Strikethrough" onClick={() => editor.chain().focus().toggleStrike().run()} active={editor.isActive('strike')} />
-                <ToolbarButton icon={<Icons.IconSubscript />} title="Subscript" onClick={() => editor.chain().focus().toggleSubscript().run()} active={editor.isActive('subscript')} />
-                <ToolbarButton icon={<Icons.IconSuperscript />} title="Superscript" onClick={() => editor.chain().focus().toggleSuperscript().run()} active={editor.isActive('superscript')} />
-                <ToolbarButton icon={<Icons.IconClearFormat />} title="Clear Formatting" onClick={() => editor.chain().focus().unsetAllMarks().clearNodes().run()} />
+                <ToolbarButton icon={<Icons.IconBold {...ip} />} title="Bold (Ctrl+B)" onClick={() => editor.chain().focus().toggleBold().run()} active={editor.isActive('bold')} />
+                <ToolbarButton icon={<Icons.IconItalic {...ip} />} title="Italic (Ctrl+I)" onClick={() => editor.chain().focus().toggleItalic().run()} active={editor.isActive('italic')} />
+                <ToolbarButton icon={<Icons.IconUnderline {...ip} />} title="Underline (Ctrl+U)" onClick={() => editor.chain().focus().toggleUnderline().run()} active={editor.isActive('underline')} />
+                <ToolbarButton icon={<Icons.IconStrikethrough {...ip} />} title="Strikethrough" onClick={() => editor.chain().focus().toggleStrike().run()} active={editor.isActive('strike')} />
+                <ToolbarButton icon={<Icons.IconSubscript {...ip} />} title="Subscript" onClick={() => editor.chain().focus().toggleSubscript().run()} active={editor.isActive('subscript')} />
+                <ToolbarButton icon={<Icons.IconSuperscript {...ip} />} title="Superscript" onClick={() => editor.chain().focus().toggleSuperscript().run()} active={editor.isActive('superscript')} />
+                <ToolbarButton icon={<Icons.IconClearFormat {...ip} />} title="Clear Formatting" onClick={() => editor.chain().focus().unsetAllMarks().clearNodes().run()} />
                 <ToolbarSeparator />
               </>
             )}
@@ -172,14 +174,14 @@ export function Toolbar({
                   onChange={(c) => editor.chain().focus().setColor(c).run()}
                   onClear={() => editor.chain().focus().unsetColor().run()}
                   title="Text Color"
-                  icon={<Icons.IconTextColor />}
+                  icon={<Icons.IconTextColor {...ip} />}
                 />
                 <ColorPicker
                   color={editor.getAttributes('highlight').color}
                   onChange={(c) => editor.chain().focus().toggleHighlight({ color: c }).run()}
                   onClear={() => editor.chain().focus().unsetHighlight().run()}
                   title="Highlight Color"
-                  icon={<Icons.IconBgColor />}
+                  icon={<Icons.IconBgColor {...ip} />}
                 />
                 <ToolbarSeparator />
               </>
@@ -187,37 +189,37 @@ export function Toolbar({
 
             {show('alignment') && (
               <>
-                <ToolbarButton icon={<Icons.IconAlignLeft />} title="Align Left" onClick={() => editor.chain().focus().setTextAlign('left').run()} active={editor.isActive({ textAlign: 'left' })} />
-                <ToolbarButton icon={<Icons.IconAlignCenter />} title="Align Center" onClick={() => editor.chain().focus().setTextAlign('center').run()} active={editor.isActive({ textAlign: 'center' })} />
-                <ToolbarButton icon={<Icons.IconAlignRight />} title="Align Right" onClick={() => editor.chain().focus().setTextAlign('right').run()} active={editor.isActive({ textAlign: 'right' })} />
-                <ToolbarButton icon={<Icons.IconAlignJustify />} title="Justify" onClick={() => editor.chain().focus().setTextAlign('justify').run()} active={editor.isActive({ textAlign: 'justify' })} />
+                <ToolbarButton icon={<Icons.IconAlignLeft {...ip} />} title="Align Left" onClick={() => editor.chain().focus().setTextAlign('left').run()} active={editor.isActive({ textAlign: 'left' })} />
+                <ToolbarButton icon={<Icons.IconAlignCenter {...ip} />} title="Align Center" onClick={() => editor.chain().focus().setTextAlign('center').run()} active={editor.isActive({ textAlign: 'center' })} />
+                <ToolbarButton icon={<Icons.IconAlignRight {...ip} />} title="Align Right" onClick={() => editor.chain().focus().setTextAlign('right').run()} active={editor.isActive({ textAlign: 'right' })} />
+                <ToolbarButton icon={<Icons.IconAlignJustify {...ip} />} title="Justify" onClick={() => editor.chain().focus().setTextAlign('justify').run()} active={editor.isActive({ textAlign: 'justify' })} />
                 <ToolbarSeparator />
               </>
             )}
 
             {show('lists') && (
               <>
-                <ToolbarButton icon={<Icons.IconBulletList />} title="Bullet List" onClick={() => editor.chain().focus().toggleBulletList().run()} active={editor.isActive('bulletList')} />
-                <ToolbarButton icon={<Icons.IconOrderedList />} title="Ordered List" onClick={() => editor.chain().focus().toggleOrderedList().run()} active={editor.isActive('orderedList')} />
-                <ToolbarButton icon={<Icons.IconTaskList />} title="Task List" onClick={() => editor.chain().focus().toggleTaskList().run()} active={editor.isActive('taskList')} />
+                <ToolbarButton icon={<Icons.IconBulletList {...ip} />} title="Bullet List" onClick={() => editor.chain().focus().toggleBulletList().run()} active={editor.isActive('bulletList')} />
+                <ToolbarButton icon={<Icons.IconOrderedList {...ip} />} title="Ordered List" onClick={() => editor.chain().focus().toggleOrderedList().run()} active={editor.isActive('orderedList')} />
+                <ToolbarButton icon={<Icons.IconTaskList {...ip} />} title="Task List" onClick={() => editor.chain().focus().toggleTaskList().run()} active={editor.isActive('taskList')} />
                 <ToolbarSeparator />
               </>
             )}
 
             {show('indent') && (
               <>
-                <ToolbarButton icon={<Icons.IconIndent />} title="Indent" onClick={() => editor.chain().focus().indent().run()} />
-                <ToolbarButton icon={<Icons.IconOutdent />} title="Outdent" onClick={() => editor.chain().focus().outdent().run()} />
+                <ToolbarButton icon={<Icons.IconIndent {...ip} />} title="Indent" onClick={() => editor.chain().focus().indent().run()} />
+                <ToolbarButton icon={<Icons.IconOutdent {...ip} />} title="Outdent" onClick={() => editor.chain().focus().outdent().run()} />
                 <ToolbarSeparator />
               </>
             )}
 
             {show('insert') && (
               <>
-                <ToolbarButton icon={<Icons.IconLink />} title="Insert Link" onClick={() => setShowLinkDialog(true)} active={editor.isActive('link')} />
-                <ToolbarButton icon={<Icons.IconImage />} title="Insert Image" onClick={() => setShowImageDialog(true)} />
-                <ToolbarButton icon={<Icons.IconHorizontalRule />} title="Horizontal Rule" onClick={() => editor.chain().focus().setHorizontalRule().run()} />
-                <ToolbarButton icon={<Icons.IconBlockquote />} title="Blockquote" onClick={() => editor.chain().focus().toggleBlockquote().run()} active={editor.isActive('blockquote')} />
+                <ToolbarButton icon={<Icons.IconLink {...ip} />} title="Insert Link" onClick={() => setShowLinkDialog(true)} active={editor.isActive('link')} />
+                <ToolbarButton icon={<Icons.IconImage {...ip} />} title="Insert Image" onClick={() => setShowImageDialog(true)} />
+                <ToolbarButton icon={<Icons.IconHorizontalRule {...ip} />} title="Horizontal Rule" onClick={() => editor.chain().focus().setHorizontalRule().run()} />
+                <ToolbarButton icon={<Icons.IconBlockquote {...ip} />} title="Blockquote" onClick={() => editor.chain().focus().toggleBlockquote().run()} active={editor.isActive('blockquote')} />
                 <ToolbarSeparator />
               </>
             )}
@@ -229,7 +231,7 @@ export function Toolbar({
               </>
             )}
 
-            <ToolbarButton icon={<Icons.IconSearch />} title="Find & Replace (Ctrl+H)" onClick={() => setShowFindReplace(!showFindReplace)} active={showFindReplace} />
+            <ToolbarButton icon={<Icons.IconSearch {...ip} />} title="Find & Replace (Ctrl+H)" onClick={() => setShowFindReplace(!showFindReplace)} active={showFindReplace} />
 
             {show('fields') && fields && fields.length > 0 && (
               <>

@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
 import type { Editor } from '@tiptap/core'
 import type { TemplateField } from '../../types'
+import { Braces } from 'lucide-react'
 
 interface FieldsDropdownProps {
   editor: Editor
@@ -75,13 +76,7 @@ export function FieldsDropdown({ editor, fields }: FieldsDropdownProps) {
         title="Insert Field"
         onClick={handleToggle}
       >
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
-          <path d="M4 2C2.5 2 2 3 2 4s.5 2.5 1 3C2.5 7.5 2 8.5 2 10s.5 4 2 4" />
-          <path d="M12 2c1.5 0 2 1 2 2s-.5 2.5-1 3c.5.5 1 1.5 1 3s-.5 4-2 4" />
-          <circle cx="6" cy="8" r="1" fill="currentColor" stroke="none" />
-          <circle cx="8" cy="8" r="1" fill="currentColor" stroke="none" />
-          <circle cx="10" cy="8" r="1" fill="currentColor" stroke="none" />
-        </svg>
+        <Braces size={16} strokeWidth={2} />
         <span className="ph-fields-btn-label">Fields</span>
       </button>
       {open && (

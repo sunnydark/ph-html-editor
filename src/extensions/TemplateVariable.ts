@@ -1,11 +1,13 @@
-import { Node, mergeAttributes } from '@tiptap/core'
+import { Node, mergeAttributes, InputRule } from '@tiptap/core'
 import { ReactRenderer } from '@tiptap/react'
 import Suggestion, { type SuggestionOptions, type SuggestionProps } from '@tiptap/suggestion'
+import tippy, { type Instance as TippyInstance } from 'tippy.js'
 import type { TemplateField } from '../types'
 
 export interface TemplateVariableOptions {
   HTMLAttributes: Record<string, unknown>
   suggestion: Partial<SuggestionOptions>
+  fields: TemplateField[]
 }
 
 export const TemplateVariable = Node.create<TemplateVariableOptions>({
@@ -18,6 +20,7 @@ export const TemplateVariable = Node.create<TemplateVariableOptions>({
   addOptions() {
     return {
       HTMLAttributes: {},
+      fields: [],
       suggestion: {
         char: '{{',
         allowSpaces: false,
@@ -56,6 +59,24 @@ export const TemplateVariable = Node.create<TemplateVariableOptions>({
 
   renderText({ node }) {
     return `{{${node.attrs.fieldName}}}`
+  },
+
+  addInputRules() {
+    const fields = this.options.fields
+    return [
+      new InputRule({
+        find: /\{\{([A-Za-z0-9_. ]+)\}\}$/,
+        handler: ({ state, range, match, chain }) => {
+          const fieldName = match[1]
+          const fieldExists = fields.some((f) => f.name === fieldName)
+          if (!fieldExists) return null
+          chain().deleteRange(range).insertContentAt(range.from, {
+            type: 'templateVariable',
+            attrs: { fieldName },
+          }).run()
+        },
+      }),
+    ]
   },
 
   addKeyboardShortcuts() {
@@ -108,6 +129,7 @@ export function buildSuggestionConfig(
     },
     render: () => {
       let renderer: ReactRenderer
+      let popup: TippyInstance[]
 
       return {
         onStart: (props) => {
@@ -115,18 +137,36 @@ export function buildSuggestionConfig(
             props,
             editor: props.editor,
           })
+
+          if (!props.clientRect) return
+
+          popup = tippy('body', {
+            getReferenceClientRect: props.clientRect as () => DOMRect,
+            appendTo: () => document.body,
+            content: renderer.element,
+            showOnCreate: true,
+            interactive: true,
+            trigger: 'manual',
+            placement: 'bottom-start',
+          })
         },
         onUpdate: (props) => {
           renderer?.updateProps(props)
+
+          if (!props.clientRect) return
+          popup?.[0]?.setProps({
+            getReferenceClientRect: props.clientRect as () => DOMRect,
+          })
         },
         onKeyDown: (props) => {
           if (props.event.key === 'Escape') {
-            renderer?.destroy()
+            popup?.[0]?.hide()
             return true
           }
           return (renderer?.ref as any)?.onKeyDown?.(props) ?? false
         },
         onExit: () => {
+          popup?.[0]?.destroy()
           renderer?.destroy()
         },
       }

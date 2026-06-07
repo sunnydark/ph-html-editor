@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react'
 import type { Editor } from '@tiptap/core'
+import { Table } from 'lucide-react'
 
 interface TableMenuProps {
   editor: Editor
@@ -30,13 +31,7 @@ export function TableGridPicker({ editor }: TableMenuProps) {
         title="Insert Table"
         onClick={() => setOpen(!open)}
       >
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
-          <rect x="1" y="1" width="14" height="14" rx="1" />
-          <line x1="1" y1="5.5" x2="15" y2="5.5" />
-          <line x1="1" y1="10.5" x2="15" y2="10.5" />
-          <line x1="5.5" y1="1" x2="5.5" y2="15" />
-          <line x1="10.5" y1="1" x2="10.5" y2="15" />
-        </svg>
+        <Table size={16} strokeWidth={2} />
       </button>
       {open && (
         <div className="ph-table-grid-popup">
