@@ -13,7 +13,8 @@ export function ToolbarButton({ icon, title, onClick, active, disabled }: Toolba
     <button
       type="button"
       className={`ph-toolbar-btn ${active ? 'ph-toolbar-btn--active' : ''}`}
-      title={title}
+      aria-label={title}
+      data-tooltip={title}
       onClick={onClick}
       disabled={disabled}
     >

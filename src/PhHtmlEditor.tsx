@@ -9,23 +9,25 @@ import Image from '@tiptap/extension-image'
 import Link from '@tiptap/extension-link'
 import Subscript from '@tiptap/extension-subscript'
 import Superscript from '@tiptap/extension-superscript'
-import { Table, TableRow, TableCell, TableHeader } from '@tiptap/extension-table'
+import { Table, TableCell, TableHeader } from '@tiptap/extension-table'
 import TaskList from '@tiptap/extension-task-list'
 import TaskItem from '@tiptap/extension-task-item'
 import Placeholder from '@tiptap/extension-placeholder'
 
 import { TemplateVariable, buildSuggestionConfig } from './extensions/TemplateVariable'
+import { RepeatableTableRow } from './extensions/RepeatableTableRow'
+import { TemplateBlock } from './extensions/TemplateBlock'
 import { IndentExtension } from './extensions/Indent'
 import { SearchReplaceExtension } from './extensions/SearchReplace'
 import { Toolbar } from './components/toolbar/Toolbar'
 import { SourceView } from './components/source-view/SourceView'
 import { FieldSuggestionList } from './components/suggestion/FieldSuggestion'
 import { formatHtml } from './utils/formatHtml'
-import type { PhHtmlEditorProps, PhHtmlEditorRef, EditorMode, TemplateField } from './types'
+import type { PhHtmlEditorProps, PhHtmlEditorRef, EditorMode, TemplateField, TemplateCollection } from './types'
 
 import './styles/editor.css'
 
-function buildExtensions(fields: TemplateField[], placeholder?: string, fieldsRef?: React.RefObject<TemplateField[]>) {
+function buildExtensions(fields: TemplateField[], collections: TemplateCollection[], placeholder?: string, fieldsRef?: React.RefObject<TemplateField[]>) {
   const extensions: any[] = [
     StarterKit.configure({
       heading: { levels: [1, 2, 3, 4, 5, 6] },
@@ -44,13 +46,14 @@ function buildExtensions(fields: TemplateField[], placeholder?: string, fieldsRe
     Subscript,
     Superscript,
     Table.configure({ resizable: true }),
-    TableRow,
+    RepeatableTableRow,
     TableCell,
     TableHeader,
     TaskList,
     TaskItem.configure({ nested: true }),
     IndentExtension,
     SearchReplaceExtension,
+    TemplateBlock,
   ]
 
   if (placeholder) {
@@ -75,6 +78,7 @@ export const PhHtmlEditor = React.forwardRef<PhHtmlEditorRef, PhHtmlEditorProps>
       value = '',
       onChange,
       fields = [],
+      collections = [],
       mode: initialMode = 'wysiwyg',
       readOnly = false,
       toolbar,
@@ -95,7 +99,7 @@ export const PhHtmlEditor = React.forwardRef<PhHtmlEditorRef, PhHtmlEditorProps>
     fieldsRef.current = fields
 
     const editor = useEditor({
-      extensions: buildExtensions(fields, placeholder, fieldsRef),
+      extensions: buildExtensions(fields, collections, placeholder, fieldsRef),
       content: value,
       editable: !readOnly,
       onUpdate: ({ editor: ed }) => {
@@ -190,6 +194,7 @@ export const PhHtmlEditor = React.forwardRef<PhHtmlEditorRef, PhHtmlEditorProps>
             isFullscreen={isFullscreen}
             config={toolbar}
             fields={fields}
+            collections={collections}
           />
         )}
         <div

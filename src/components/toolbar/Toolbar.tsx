@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Editor } from '@tiptap/core'
-import type { EditorMode, ToolbarConfig, ToolbarGroup, TemplateField } from '../../types'
+import type { EditorMode, ToolbarConfig, ToolbarGroup, TemplateField, TemplateCollection } from '../../types'
 import { ToolbarButton } from './ToolbarButton'
 import { ToolbarSeparator } from './ToolbarSeparator'
 import { ToolbarDropdown } from './ToolbarDropdown'
@@ -22,6 +22,7 @@ interface ToolbarProps {
   isFullscreen: boolean
   config?: ToolbarConfig
   fields?: TemplateField[]
+  collections?: TemplateCollection[]
 }
 
 const FONT_FAMILIES = [
@@ -68,10 +69,23 @@ export function Toolbar({
   isFullscreen,
   config,
   fields,
+  collections,
 }: ToolbarProps) {
   const [showLinkDialog, setShowLinkDialog] = useState(false)
   const [showImageDialog, setShowImageDialog] = useState(false)
   const [showFindReplace, setShowFindReplace] = useState(false)
+  const [, forceUpdate] = useState(0)
+
+  useEffect(() => {
+    if (!editor) return
+    const handler = () => forceUpdate((n) => n + 1)
+    editor.on('selectionUpdate', handler)
+    editor.on('transaction', handler)
+    return () => {
+      editor.off('selectionUpdate', handler)
+      editor.off('transaction', handler)
+    }
+  }, [editor])
 
   if (!editor) return null
   if (config?.renderToolbar) return <>{config.renderToolbar(editor)}</>
@@ -244,7 +258,7 @@ export function Toolbar({
       </div>
 
       {mode === 'wysiwyg' && editor.isActive('table') && (
-        <TableContextMenu editor={editor} />
+        <TableContextMenu editor={editor} collections={collections} />
       )}
 
       {showFindReplace && mode === 'wysiwyg' && (

@@ -7,6 +7,12 @@ export interface TemplateField {
   category: string
 }
 
+export interface TemplateCollection {
+  name: string
+  label?: string
+  fields?: TemplateField[]
+}
+
 export type EditorMode = 'wysiwyg' | 'source'
 
 export type LanguageMode = 'html' | 'xml' | 'json'
@@ -33,6 +39,7 @@ export interface PhHtmlEditorProps {
   value?: string
   onChange?: (html: string) => void
   fields?: TemplateField[]
+  collections?: TemplateCollection[]
   mode?: EditorMode
   readOnly?: boolean
   toolbar?: ToolbarConfig

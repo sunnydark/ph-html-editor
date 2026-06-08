@@ -1,7 +1,7 @@
 import { useState, useRef } from 'react'
 import type { Meta, StoryObj } from '@storybook/react'
 import { PhHtmlEditor } from '../src/PhHtmlEditor'
-import type { PhHtmlEditorRef, TemplateField } from '../src/types'
+import type { PhHtmlEditorRef, TemplateField, TemplateCollection } from '../src/types'
 
 const meta: Meta<typeof PhHtmlEditor> = {
   title: 'PhHtmlEditor',
@@ -154,5 +154,50 @@ export const WithTable: Story = {
   <tr><td>Charlie</td><td>PM</td><td>On Leave</td></tr>
 </table>`,
     minHeight: 400,
+  },
+}
+
+const sampleCollections: TemplateCollection[] = [
+  {
+    name: 'LineItems',
+    label: 'Line Items',
+    fields: [
+      { name: 'LineItems.Description', label: 'Description', category: 'Line Items' },
+      { name: 'LineItems.Quantity', label: 'Quantity', category: 'Line Items' },
+      { name: 'LineItems.UnitPrice', label: 'Unit Price', category: 'Line Items' },
+      { name: 'LineItems.Total', label: 'Total', category: 'Line Items' },
+    ],
+  },
+  {
+    name: 'Contacts',
+    label: 'Contacts',
+    fields: [
+      { name: 'Contacts.Name', label: 'Name', category: 'Contacts' },
+      { name: 'Contacts.Email', label: 'Email', category: 'Contacts' },
+      { name: 'Contacts.Role', label: 'Role', category: 'Contacts' },
+    ],
+  },
+]
+
+export const WithCollections: Story = {
+  args: {
+    value: `<h3>Invoice Template</h3>
+<p>Dear <span data-template-variable data-field-name="First_Name" class="ph-template-variable">{{First_Name}}</span>,</p>
+<p>Here is your invoice:</p>
+<table>
+  <tr><th>Description</th><th>Qty</th><th>Price</th><th>Total</th></tr>
+  <tr data-repeat-collection="LineItems"><td><span data-template-variable data-field-name="LineItems.Description" class="ph-template-variable">{{LineItems.Description}}</span></td><td><span data-template-variable data-field-name="LineItems.Quantity" class="ph-template-variable">{{LineItems.Quantity}}</span></td><td><span data-template-variable data-field-name="LineItems.UnitPrice" class="ph-template-variable">{{LineItems.UnitPrice}}</span></td><td><span data-template-variable data-field-name="LineItems.Total" class="ph-template-variable">{{LineItems.Total}}</span></td></tr>
+</table>
+<p>Total: <span data-template-variable data-field-name="Total_Amount" class="ph-template-variable">{{Total_Amount}}</span></p>`,
+    fields: [
+      ...sampleFields,
+      { name: 'LineItems.Description', label: 'Description', category: 'Line Items' },
+      { name: 'LineItems.Quantity', label: 'Quantity', category: 'Line Items' },
+      { name: 'LineItems.UnitPrice', label: 'Unit Price', category: 'Line Items' },
+      { name: 'LineItems.Total', label: 'Total', category: 'Line Items' },
+    ],
+    collections: sampleCollections,
+    minHeight: 400,
+    placeholder: 'Build your template...',
   },
 }

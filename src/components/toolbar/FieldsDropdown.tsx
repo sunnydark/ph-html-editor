@@ -73,7 +73,8 @@ export function FieldsDropdown({ editor, fields }: FieldsDropdownProps) {
       <button
         type="button"
         className={`ph-toolbar-btn ph-fields-btn ${open ? 'ph-toolbar-btn--active' : ''}`}
-        title="Insert Field"
+        aria-label="Insert Field"
+        data-tooltip="Insert Field"
         onClick={handleToggle}
       >
         <Braces size={16} strokeWidth={2} />

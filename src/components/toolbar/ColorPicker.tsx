@@ -30,7 +30,8 @@ export function ColorPicker({ color, onChange, onClear, title, icon }: ColorPick
       <button
         type="button"
         className="ph-toolbar-btn"
-        title={title}
+        aria-label={title}
+        data-tooltip={title}
         onClick={() => setOpen(!open)}
       >
         {icon}
